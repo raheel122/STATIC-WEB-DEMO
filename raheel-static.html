@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raheel | Luxury Digital Architect</title>
+    <style>
+        /* ==========================================================================
+           THE MUSEUM TIER: "RICH WHITE" EDITORIAL ARCHITECTURE
+           Flawless CSS Grid, Zero JS Physics, Absolute Luxury
+           ========================================================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;600;800&display=swap');
+
+        :root { 
+            --bg-rich: #F7F7F5; /* The Expensive Alabaster White */
+            --bg-pure: #FFFFFF;
+            --text-dark: #1A1A1A; 
+            --text-gray: #666666;
+            --accent: #8C6A3C; /* Aged Luxury Bronze */
+            --border: rgba(0, 0, 0, 0.08);
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Manrope', sans-serif; background: var(--bg-rich); color: var(--text-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        
+        /* PURE CSS TEXTURE (The "Rich" Feel) */
+        .paper-texture { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+        
+        /* SUBTLE AMBIENT GLOW */
+        .ambient-glow { position: fixed; top: -20vh; left: 10vw; width: 80vw; height: 80vh; background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%); z-index: 0; pointer-events: none; }
+
+        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+        .container { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 5vw; position: relative; z-index: 2; }
+        
+        /* EDITORIAL HEADER */
+        header { padding: 2rem 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(247, 247, 245, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 100; }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 3rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; position: relative; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-status { font-size: 0.7rem; color: var(--text-gray); letter-spacing: 0.2em; text-transform: uppercase; border-left: 1px solid var(--border); padding-left: 3rem; display: none; }
+        @media (min-width: 1024px) { .nav-status { display: block; } }
+
+        /* SPA ROUTING (Graceful Fade) */
+        .view { display: none; animation: museumFade 1s var(--ease) forwards; }
+        .view.active { display: block; }
+        @keyframes museumFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* HERO EXHIBITION */
+        .hero { padding: 12vw 0 8vw; border-bottom: 1px solid var(--border); }
+        .hero-meta { display: flex; gap: 2rem; margin-bottom: 3rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); }
+        .hero h1 { font-size: clamp(4rem, 10vw, 11rem); line-height: 0.9; letter-spacing: -0.02em; margin-bottom: 3rem; color: var(--text-dark); }
+        .hero h1 i { color: var(--accent); font-weight: 400; }
+        .hero p { font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--text-gray); max-width: 800px; font-weight: 300; line-height: 1.6; }
+
+        /* PURE CSS MARQUEE (The ticker tape) */
+        .marquee-wrap { border-bottom: 1px solid var(--border); padding: 1.5rem 0; overflow: hidden; display: flex; background: var(--bg-pure); }
+        .marquee { display: flex; white-space: nowrap; animation: marquee 30s linear infinite; }
+        .marquee span { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.2em; color: var(--text-dark); margin-right: 4rem; text-transform: uppercase; display: flex; align-items: center; gap: 4rem; }
+        .marquee span::after { content: '✦'; color: var(--accent); }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* MUSEUM GALLERY GRID (Unbreakable CSS) */
+        .gallery { padding: 10vw 0; }
+        .project-row { display: grid; grid-template-columns: 1fr; gap: 3rem; margin-bottom: 12vw; align-items: center; }
+        
+        .p-visual { position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #e0e0e0; order: 1; }
+        .p-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s var(--ease); filter: grayscale(10%); }
+        .project-row:hover .p-img { transform: scale(1.05); filter: grayscale(0%); }
+        
+        .p-info { order: 2; }
+        .p-index { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 6vw, 6rem); font-style: italic; color: var(--border); line-height: 1; margin-bottom: 1rem; display: block; }
+        .p-info h2 { font-size: clamp(3rem, 5vw, 5.5rem); line-height: 1; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+        .p-info p { font-size: 1.15rem; color: var(--text-gray); margin-bottom: 3rem; max-width: 500px; }
+        
+        /* Luxury Button */
+        .btn-lux { display: inline-flex; align-items: center; justify-content: center; padding: 1.2rem 3.5rem; background: transparent; border: 1px solid var(--text-dark); color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; font-weight: 700; transition: all 0.4s var(--ease); cursor: pointer; text-decoration: none; }
+        .btn-lux:hover { background: var(--text-dark); color: var(--bg-pure); border-color: var(--text-dark); }
+
+        /* DESKTOP LAYOUT (The offset overlap) */
+        @media (min-width: 1024px) {
+            .project-row { grid-template-columns: repeat(12, 1fr); gap: 0; margin-bottom: 10vw; }
+            .p-visual { grid-column: 1 / 8; aspect-ratio: 16/10; order: 1; z-index: 1; }
+            .p-info { grid-column: 7 / 13; order: 2; z-index: 2; background: var(--bg-pure); padding: 5vw; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.03); margin-top: 10vw; }
+            
+            /* Alternate layout for Project 2 */
+            .project-row.alt .p-visual { grid-column: 6 / 13; order: 2; }
+            .project-row.alt .p-info { grid-column: 1 / 7; order: 1; margin-top: -10vw; margin-bottom: 10vw; }
+        }
+
+        /* CASE STUDY ARCHIVE */
+        .cs-header { padding: 8vw 0 4vw; border-bottom: 1px solid var(--border); }
+        .cs-tag { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 1.5rem; display: block; }
+        .cs-header h1 { font-size: clamp(4rem, 8vw, 9rem); line-height: 0.9; margin-bottom: 2rem; }
+        
+        .cs-banner { width: 100%; height: 50vh; object-fit: cover; margin-bottom: 4vw; border-bottom: 1px solid var(--border); }
+        @media (min-width: 1024px) { .cs-banner { height: 75vh; } }
+        
+        .cs-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: 5vw 0; border-bottom: 1px solid var(--border); }
+        .cs-label { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; color: var(--text-gray); }
+        .cs-content { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.4; color: var(--text-dark); }
+        
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table td { padding: 1.5rem 0; border-bottom: 1px solid var(--border); display: block; }
+        .data-table td:first-child { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; color: var(--text-gray); padding-bottom: 0.5rem; border-bottom: none; }
+        .data-table td:last-child { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 600; color: var(--accent); }
+
+        @media (min-width: 1024px) {
+            .cs-grid { grid-template-columns: 1fr 3fr; gap: 6vw; }
+            .data-table td { display: table-cell; border-bottom: 1px solid var(--border); padding: 3rem 0; }
+            .data-table td:first-child { border-bottom: 1px solid var(--border); width: 35%; }
+        }
+        
+        footer { padding: 4vw 0; text-align: center; font-size: 0.75rem; color: var(--text-gray); letter-spacing: 0.2em; text-transform: uppercase; background: var(--bg-pure); border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <div class="paper-texture"></div>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="logo" onclick="switchView('home')">Raheel<span>.</span></div>
+            <nav class="nav-links">
+                <a onclick="switchView('home')">Archive</a>
+                <a onclick="switchView('home')">Expertise</a>
+                <div class="nav-status">System: Static HTML5</div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="home" class="view active">
+            <section class="hero container">
+                <div class="hero-meta">
+                    <span>Master Architect</span>
+                    <span>Rajkot, IN</span>
+                </div>
+                <h1>Digital <i>Authority.</i></h1>
+                <p>I build immaculate, data-dense digital infrastructures for the world's most prestigious industrial and aerospace conglomerates. Absolute mathematical grid perfection. Zero latency. Flawless aesthetics.</p>
+            </section>
+
+            <div class="marquee-wrap">
+                <div class="marquee">
+                    <span>100/100 Lighthouse Performance</span><span>Zero Cumulative Layout Shift</span><span>Perfect SEO Architecture</span><span>Absolute Data Clarity</span><span>Flawless Responsive Grid</span>
+                    <span>100/100 Lighthouse Performance</span><span>Zero Cumulative Layout Shift</span><span>Perfect SEO Architecture</span><span>Absolute Data Clarity</span><span>Flawless Responsive Grid</span>
+                </div>
+            </div>
+
+            <section class="gallery container">
+                <div class="project-row">
+                    <div class="p-visual">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80" class="p-img" alt="Foundry">
+                    </div>
+                    <div class="p-info">
+                        <span class="p-index">01</span>
+                        <h2>Aegis<br>Foundry.</h2>
+                        <p>A pristine B2B corporate portal. It processes massive manufacturing logistics and technical specs into a perfectly readable, high-trust format for international aerospace buyers.</p>
+                        <a class="btn-lux" onclick="openCaseStudy('aegis')">Examine Deployment</a>
+                    </div>
+                </div>
+
+                <div class="project-row alt">
+                    <div class="p-visual">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80" class="p-img" alt="Aerospace">
+                    </div>
+                    <div class="p-info">
+                        <span class="p-index">02</span>
+                        <h2>Novus<br>Systems.</h2>
+                        <p>An impenetrable landing portal for a global satellite technology firm. Built with extreme negative space and stark editorial typography to command absolute authority.</p>
+                        <a class="btn-lux" onclick="openCaseStudy('novus')">Examine Deployment</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="case-study" class="view">
+            <div class="cs-header container">
+                <span class="cs-tag" id="cs-tag">CATEGORY</span>
+                <h1 id="cs-title">PROJECT NAME</h1>
+                <a class="btn-lux" onclick="switchView('home')" style="margin-top: 1rem;">← Return to Archive</a>
+            </div>
+            
+            <img id="cs-img" class="cs-banner" src="">
+            
+            <div class="container">
+                <div class="cs-grid">
+                    <div class="cs-label">Core Objective</div>
+                    <div class="cs-content" id="cs-desc">Description of the project goes here.</div>
+                </div>
+                
+                <div class="cs-grid">
+                    <div class="cs-label">Technical Specs</div>
+                    <table class="data-table" id="cs-data">
+                        </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>© 2026 Raheel. The Museum Static Framework.</footer>
+
+    <script>
+        // ==========================================
+        // SINGLE PAGE APPLICATION ROUTING LOGIC
+        // ==========================================
+        const db = {
+            'aegis': {
+                title: 'Aegis Foundry.', tag: 'Heavy Manufacturing', img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80',
+                desc: 'Aegis Heavy Industries required a platform capable of showcasing their 100,000 sq.ft. facility to international defense contractors. I engineered an immaculate B2B portal that relies entirely on structural CSS to command absolute trust and luxury.',
+                data: [['Production Capacity', '1,500 Metric Tons / Year'], ['Machinery Tolerance', '0.015 micron ISO 2768'], ['Architecture Mode', 'Static HTML5 / CSS Grid'], ['Performance Yield', '100/100 Global Loading']]
+            },
+            'novus': {
+                title: 'Novus Systems.', tag: 'Aerospace Technology', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80',
+                desc: 'Novus Aerospace needed a platform to display their low-earth orbit satellite technology. The objective was to create a brutally clean, editorial aesthetic that communicates absolute precision, utilizing overlapping architectural grids.',
+                data: [['Data Processing', 'Real-time API Visuals'], ['UI/UX Aesthetic', 'Swiss Asymmetrical Grid'], ['Image Processing', 'Lossless WebP Compression'], ['Server Routing', 'Global CDN Deployed']]
+            }
+        };
+
+        function switchView(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openCaseStudy(id) {
+            const p = db[id];
+            document.getElementById('cs-title').innerText = p.title;
+            document.getElementById('cs-tag').innerText = p.tag;
+            document.getElementById('cs-img').src = p.img;
+            document.getElementById('cs-desc').innerText = p.desc;
+            
+            const tbody = document.getElementById('cs-data');
+            tbody.innerHTML = '';
+            p.data.forEach(item => { tbody.innerHTML += `<tr><td>${item[0]}</td><td>${item[1]}</td></tr>`; });
+            
+            switchView('case-study');
+        }
+    </script>
+</body>
+</html>
